@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NETFLIX Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <h1 class="logo">NETFLIX</h1>
+      <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#shows">TV Shows</a>
+        <a href="#movies">Movies</a>
+        <a href="#top">New &amp; Popular</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
+      <div class="avatar" aria-hidden="true">A</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-tag" id="heroTag"></p>
+      <h2 id="heroTitle"></h2>
+      <p id="heroDesc"></p>
+      <div class="hero-buttons">
+        <button class="btn btn-play" id="heroPlay">&#9654; Play</button>
+        <button class="btn btn-info" id="heroInfo">&#9432; More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROWS (filled by script.js) -->
+  <main id="rows"></main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-banner" id="modalBanner"></div>
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p id="modalDesc"></p>
+        <button class="btn btn-play">&#9654; Play</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built for learning. Not affiliated with Netflix.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
