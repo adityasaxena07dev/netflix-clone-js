@@ -1,4 +1,4 @@
-/* ---------- Netflix colour palette ---------- */
+
 :root {
   --red: #e50914;
   --red-dark: #b20710;
@@ -7,19 +7,14 @@
   --white: #ffffff;
   --grey: #b3b3b3;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   background: var(--black);
   color: var(--white);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-x: hidden;
 }
-
-/* ---------- Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -32,16 +27,13 @@ body {
   transition: background .3s;
 }
 .navbar.solid { background: var(--black); }
-
 .nav-left, .nav-right { display: flex; align-items: center; gap: 28px; }
-
 .logo {
   color: var(--red);
   font-size: 1.9rem;
   font-weight: 900;
   letter-spacing: 2px;
 }
-
 .navbar nav { display: flex; gap: 18px; }
 .navbar nav a {
   color: #e5e5e5;
@@ -51,7 +43,6 @@ body {
 }
 .navbar nav a:hover { color: var(--grey); }
 .navbar nav a.active { font-weight: 700; color: var(--white); }
-
 #search {
   background: rgba(0,0,0,.6);
   border: 1px solid #555;
@@ -62,7 +53,6 @@ body {
   border-radius: 2px;
 }
 #search:focus { outline: 2px solid var(--white); }
-
 .avatar {
   width: 32px; height: 32px;
   border-radius: 4px;
@@ -71,8 +61,6 @@ body {
   place-items: center;
   font-weight: 700;
 }
-
-/* ---------- Hero ---------- */
 .hero {
   height: 88vh;
   min-height: 460px;
@@ -83,7 +71,7 @@ body {
   background-size: cover;
   background-position: center;
 }
-.hero::after {            /* fade into page background */
+.hero::after {            
   content: "";
   position: absolute;
   inset: 0;
@@ -92,13 +80,10 @@ body {
     linear-gradient(to top, var(--black) 0%, transparent 35%);
 }
 .hero-content { position: relative; z-index: 2; max-width: 560px; }
-
 .hero-tag { color: var(--red); font-weight: 700; margin-bottom: 8px; }
 .hero h2 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.05; margin-bottom: 16px; }
 .hero p#heroDesc { font-size: 1.1rem; line-height: 1.5; color: #e5e5e5; margin-bottom: 22px; }
-
 .hero-buttons { display: flex; gap: 12px; }
-
 .btn {
   border: none;
   cursor: pointer;
@@ -112,15 +97,10 @@ body {
 .btn-play:hover { opacity: .8; }
 .btn-info { background: rgba(109,109,110,.7); color: var(--white); }
 .btn-info:hover { background: rgba(109,109,110,.45); }
-
-/* ---------- Rows ---------- */
 main { margin-top: -90px; position: relative; z-index: 5; }
-
 .row { padding: 0 4%; margin-bottom: 34px; position: relative; }
 .row h3 { font-size: 1.25rem; margin-bottom: 10px; }
-
 .row-wrap { position: relative; }
-
 .slider {
   display: flex;
   gap: 8px;
@@ -147,8 +127,6 @@ main { margin-top: -90px; position: relative; z-index: 5; }
 .row-wrap:hover .arrow { opacity: 1; }
 .arrow.left  { left: -4%; border-radius: 0 4px 4px 0; }
 .arrow.right { right: -4%; border-radius: 4px 0 0 4px; }
-
-/* ---------- Photo cards ---------- */
 .card {
   flex: 0 0 auto;
   width: 200px;
@@ -202,8 +180,6 @@ main { margin-top: -90px; position: relative; z-index: 5; }
 .card-info b { color: #46d369; }
 
 .empty { color: var(--grey); padding: 120px 4% 40px; }
-
-/* ---------- Modal ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -230,7 +206,6 @@ main { margin-top: -90px; position: relative; z-index: 5; }
 .modal-meta { color: #46d369; font-weight: 700; margin-bottom: 12px; }
 .modal-meta span { color: var(--grey); font-weight: 400; margin-left: 10px; }
 .modal-body p#modalDesc { line-height: 1.6; margin-bottom: 20px; color: #ddd; }
-
 .modal-close {
   position: absolute;
   top: 12px; right: 12px;
@@ -243,10 +218,7 @@ main { margin-top: -90px; position: relative; z-index: 5; }
   font-size: 1.5rem;
   cursor: pointer;
 }
-
 footer { text-align: center; color: #777; padding: 40px 0; font-size: .85rem; }
-
-/* ---------- Mobile ---------- */
 @media (max-width: 700px) {
   .navbar nav { display: none; }
   #search { width: 120px; }
@@ -255,7 +227,6 @@ footer { text-align: center; color: #777; padding: 40px 0; font-size: .85rem; }
   .arrow { display: none; }
   .hero { height: 70vh; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
