@@ -1,9 +1,4 @@
-/* ------------------------------------------------------------------
-   TITLES DATA
-   - img: paste a poster image URL here (or a local file like "img/bb.jpg").
-          If it is empty, a coloured gradient card is used instead.
-   - g:   the two gradient colours used when there is no image.
-------------------------------------------------------------------- */
+
 const titles = [
   { id: 1,  name: "The Dark Knight",  type: "movie",  year: 2008, rating: "UA 16+", genre: "Action, Crime",
     desc: "Batman faces the Joker, a criminal mastermind who plunges Gotham City into chaos and tests the hero's limits.",
@@ -60,8 +55,6 @@ const titles = [
     desc: "Ragnar Lothbrok rises from farmer to legendary Viking king.",
     g: ["#1c92d2", "#0b1a2b"], img: "" }
 ];
-
-/* ---------- Rows to show on the page ---------- */
 const rows = [
   { id: "top",    title: "Trending Now",  filter: t => [2,3,1,8,4,5,9].includes(t.id) },
   { id: "shows",  title: "Web Series",    filter: t => t.type === "series" },
@@ -69,16 +62,11 @@ const rows = [
   { id: "crime",  title: "Crime & Thriller", filter: t => /Crime|Thriller/.test(t.genre) },
   { id: "scifi",  title: "Sci-Fi & Fantasy", filter: t => /Sci-Fi|Fantasy/.test(t.genre) }
 ];
-
-/* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
-
-// Background for a poster: image if given, otherwise gradient
 function posterStyle(t) {
   if (t.img) return `background-image:url('${t.img}')`;
   return `background-image:linear-gradient(160deg, ${t.g[0]}, ${t.g[1]})`;
 }
-
 function makeCard(t) {
   const card = document.createElement("div");
   card.className = "card";
@@ -95,8 +83,6 @@ function makeCard(t) {
   card.addEventListener("keydown", e => { if (e.key === "Enter") openModal(t); });
   return card;
 }
-
-/* ---------- Build rows ---------- */
 function renderRows(list) {
   const main = $("rows");
   main.innerHTML = "";
@@ -109,7 +95,6 @@ function renderRows(list) {
   rows.forEach(r => {
     const items = list.filter(r.filter);
     if (!items.length) return;
-
     const section = document.createElement("section");
     section.className = "row";
     section.id = r.id;
@@ -120,21 +105,15 @@ function renderRows(list) {
         <div class="slider"></div>
         <button class="arrow right" aria-label="Scroll right">&#8250;</button>
       </div>`;
-
     const slider = section.querySelector(".slider");
     items.forEach(t => slider.appendChild(makeCard(t)));
-
     section.querySelector(".left").onclick  = () => slider.scrollBy({ left: -slider.clientWidth * 0.8 });
     section.querySelector(".right").onclick = () => slider.scrollBy({ left:  slider.clientWidth * 0.8 });
-
     main.appendChild(section);
   });
 }
-
-/* ---------- Hero ---------- */
 let heroIndex = 0;
 const heroList = [titles[1], titles[2], titles[0], titles[7]]; // Breaking Bad, Stranger Things, Dark Knight, Squid Game
-
 function setHero(t) {
   $("hero").style.backgroundImage = t.img
     ? `url('${t.img}')`
@@ -145,13 +124,10 @@ function setHero(t) {
   $("heroPlay").onclick = () => openModal(t);
   $("heroInfo").onclick = () => openModal(t);
 }
-
-setInterval(() => {                       // change hero every 8 seconds
+setInterval(() => {                       
   heroIndex = (heroIndex + 1) % heroList.length;
   setHero(heroList[heroIndex]);
 }, 8000);
-
-/* ---------- Modal ---------- */
 function openModal(t) {
   $("modalBanner").style.cssText = posterStyle(t);
   $("modalTitle").textContent = t.name;
@@ -168,18 +144,12 @@ function closeModal() {
 $("modalClose").onclick = closeModal;
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-/* ---------- Search ---------- */
 $("search").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   renderRows(titles.filter(t => t.name.toLowerCase().includes(q) || t.genre.toLowerCase().includes(q)));
 });
-
-/* ---------- Navbar turns solid on scroll ---------- */
 window.addEventListener("scroll", () => {
   $("navbar").classList.toggle("solid", window.scrollY > 60);
 });
-
-/* ---------- Start ---------- */
 setHero(heroList[0]);
 renderRows(titles);
